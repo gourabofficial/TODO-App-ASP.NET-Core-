@@ -1,16 +1,24 @@
 using Microsoft.OpenApi;
+using ToDoWebAPI.Data;
+using ToDoWebAPI.Repositories;
+using ToDoWebAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ─── Services ─────────────────────────────────────
 builder.Services.AddControllers();
 
+// ─── Database & Repositories ──────────────────────
+builder.Services.AddScoped<DBContext>();
+builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+builder.Services.AddScoped<ITodoService, TodoService>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "ASTEAERP API",
+        Title = "Todo API",
         Version = "v1"
     });
 });
@@ -24,7 +32,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "ASTEAERP API v1");
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Todo API v1");
     });
 }
 
